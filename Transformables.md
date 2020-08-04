@@ -17,7 +17,7 @@ sphere : Thing 'sphere' 'sphere'
     "It's a sphere."
 ;
 ```
-Here we have a simple way of transforming the object &ndash; we just change it on examine. You could _whatever_ code you wanted to change it, just call `self.transform` (it works with other objects, too, using `obj.transform`) and it will 'turn into' it's reference obj. But now, if you want to query it's location, it says that `cube.location` is equal to `nil`! That's not what we want, so now we have to check whether it's transformed or not... or we can use `obj.self_`! 
+Here we have a simple way of transforming the object &ndash; we just change it on examine. You could put _whatever_ code you wanted to change it, just call `self.transform` (it works with other objects, too, using `obj.transform`) and it will 'turn into' it's reference obj. But now, if you want to query it's location, it says that `cube.location` is equal to `nil`! That's not what we want, so now we have to check whether it's transformed or not... or we can use `obj.self_`! 
 
 Every object in the game has a `self_` property<sup>[1](#ftn1)</sup> which usually points to its `self`. However, when a Transformable transforms, it's `self_` property is defined as whatever it transforms into. That way, you can query `cube.self_.location` and it will show the correct location no matter what!
 
