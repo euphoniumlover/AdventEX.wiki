@@ -2,7 +2,7 @@
 
 Here you will find how to use each furniture ease-of-use class for your own code. They are all ComplexContainers, just with special properties so it becomes easier to write code for them.
 
-* [Tables](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#table)
+* [Tables](#table)
 * [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
 * [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
 * [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
