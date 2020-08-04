@@ -4,6 +4,8 @@ Here you will find how to use each furniture ease-of-use class for your own code
 
 * [Tables](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#table)
 * [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
+* [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
+* [Cabinets](https://github.com/Th3OneAndOnly/AdventEX/wiki/_new#cabinet)
 
 ***
 ### Table
@@ -27,4 +29,20 @@ cabinetName : Cabinet 'vocabWords' 'name'
 
 ### TallTable
 A weird one, for sure, but it's not limited to representing 'tall tables'. A TallTable is an object which you can put things under or behind, but not on top. Code goes as follows:
+```
+tallTableName : TallTable 'vocabWords' 'name'
+    "description"
+;
+```
+
+### FloorCabinet
+Another object where it's more useful as something other than its name. A FloorCabinet refers to anything where you can put things in, on, or behind, but not under. Code is the same as always:
+```
+floorCabinetName : FloorCabinet 'vocabWords' 'name'
+    "description"
+;
+```
+
+## Common Capabilities
+Every one of these objects is a ComplexContainer, and they defined `contentsListed = nil`, so they won't list their contents twice. Keep this in mind when creating classes that extend these or customizing them.
 
