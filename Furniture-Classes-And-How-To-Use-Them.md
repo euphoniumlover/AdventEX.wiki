@@ -45,4 +45,5 @@ floorCabinetName : FloorCabinet 'vocabWords' 'name'
 
 ## Common Capabilities
 Every one of these objects is a ComplexContainer, and they defined `contentsListed = nil`, so they won't list their contents twice. Keep this in mind when creating classes that extend these or customizing them.
+NOTE: These classes are implemented directly. DO NOT mistake them for being of the type GeneralBox.
 
