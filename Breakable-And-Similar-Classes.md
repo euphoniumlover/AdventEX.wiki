@@ -23,4 +23,130 @@ Sometimes you don't want to display the name or description of something if it's
 ---
 By default, any action that involves a broken object as an indirect object won't work, but you can override `iobjFor(All)`'s `verify()` to `inherited()` if you don't want that functionality. You can also use `broken` to add your own clauses.
 
-# Customizing
+# Creating your own Breakable
+You can create your own Breakable by changing some properties around, and it becomes super easy to customize states!
+
+There are two example classes provided to you within the extension itself: Freezeable & Burnable.
+
+## Freezeable
+```
+class Freezeable : Breakable
+    brokenDesc = "<.p>It's frozen."
+    brokenPrefix = '(frozen) '
+    brokenVocab = '(frozen)'
+    brokenState = 'frozen'
+    frozen = broken
+    makeFrozen(state) { makeBroken(state); }
+;
+```
+This is the entire definition of the Freezeable class, which does the same as Breakable, but adds a 'frozen' prefix instead of 'broken'. Let's break down each property and what they do.
+
+* `brokenDesc`
+\- a ***DOUBLE QUOTED*** postfix that is appended to the original description when `makeBroken(true)` is called.
+* `brokenPrefix`
+\- the _single quoted_ string that is prefixed to the beginning of the name when `makeBroken(true)` is called.
+* `brokenVocab`
+\- be careful with this as it's the adjective applied to the `vocabWords` of the object when broken. Do it wrong, and it can lead to very odd results. I recommend using the 'fuzzy' selecting with this adjective (The parentheses).
+* `brokenstate`
+\- used in phrases like 'You can't &ndash; the object is **broken**.'
+The other properties are there because using `frozen` instead of `broken` and `makeFrozen(state)` instead of `makeBroken(state)` make more sense in this situation.
+
+## Burnable
+This class definition is more complicated, because we are implementing custom behavior dependent on a new state &ndash; `melted`.
+```
+class Burnable : Breakable
+    melted = nil
+    
+    brokenDesc = "<.p>It's melted."
+    
+    brokenPrefix = '(burnt) '
+    
+    brokenVocab = '(burnt)'
+    
+    brokenState = 'burnt'
+    
+    burnt = broken
+    
+    makeBurnt(state) { makeBroken(state); }
+    
+    makeBroken(state) {
+        local nowName = name;
+        if(melted) {
+            name = brokenPrefix + nowName;
+            setMethod(&desc, {: "<<brokenDesc()>>" });
+            cmdDict.addWord(self, brokenVocab, &adjective);
+        } else {
+            inherited(state);
+        }
+    }
+    beforeAction() {
+        if(melted && (gDobj == self || gIobj == self)) { "It doesn't work -- {the dobj/him} is completely melted. Useless!"; exit; }
+        inherited();
+    }
+    melt() {
+        melted = true;
+        brokenPrefix = '(melted) ';
+        brokenVocab = '(melted)';
+        brokenState = 'melted';
+        name = name.findReplace('(burnt) ', '', ReplaceOnce);
+        cmdDict.removeWord(self, '(burnt)', &adjective);
+        makeBroken(true);
+        setMethod(&desc, {: "It's completely melted, and as such you can't make out any detail."});
+    }
+;
+```
+
+Let's break it down again.
+
+```
+melted = nil
+
+brokenDesc = "<.p>It's melted."
+
+brokenPrefix = '(burnt) '
+
+brokenVocab = '(burnt)'
+
+brokenState = 'burnt'
+
+burnt = broken
+
+makeBurnt(state) { makeBroken(state); }
+```
+These are defined the same as the properties in Freezeable. `melted` is a property we'll use later.
+
+```
+makeBroken(state) {
+    local nowName = name;
+    if(melted) {
+        name = brokenPrefix + nowName;
+        setMethod(&desc, {: "<<brokenDesc()>>" });
+        cmdDict.addWord(self, brokenVocab, &adjective);
+    } else {
+        inherited(state);
+    }
+}
+```
+
+Our altercation to the `makeBroken()` function involves checking if we're melting. We use the `melted` property both as a flag and a query -- if we are melted, we need to stay melted, no matter what. This also prevents unexpected 'fixing' if the author tries to makeBroken(nil), it will stay melted.
+
+```
+melt() {
+    melted = true;
+    brokenPrefix = '(melted) ';
+    brokenVocab = '(melted)';
+    brokenState = 'melted';
+    name = name.findReplace('(burnt) ', '', ReplaceOnce);
+    cmdDict.removeWord(self, '(burnt)', &adjective);
+    makeBroken(true);
+    setMethod(&desc, {: "It's completely melted, and as such you can't make out any detail."});
+}
+```
+This function is what you call when you want to burn something. It changes the prefixes to match a melted object, sets `melted` to true, then makes sure that if it was burnt, fix it before we melted it. After we melt it, we set it's description, and that, in effect, 'replaces' it.
+```
+beforeAction() {
+    if(melted && (gDobj == self || gIobj == self)) { "It doesn't work -- {the dobj/him} is completely melted. Useless!"; exit; }
+    inherited();
+}
+```
+This prevents any action that involves the object when it's melted. Remember `exit;` ends the command execution, so no other scripts will run after it. If it doesn't pass, then it passes to `inherited`. Results will slightly change whether or not you have `beforeRunsBeforeCheck` set to true. I have it true, usually, because it makes sense to prevent something because it's melted first, than any other reason. It should work either way, however.
