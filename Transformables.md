@@ -69,4 +69,6 @@ It's a sphere.
 You can see a clear example of the Unthing in action. If you do not want to leave behind an Unthing, set the object's unThing property to nil.
 
 ### isMe
-If you want to know if the current object of the Transformable is a certain `obj`, use `obj.isMe` to query. It returns whether `(self.self_ == sel
+If you want to know if the current object of the Transformable is a certain `obj`, use `obj.isMe` to query. It returns whether `(self.self_ == self)`.
+
+And that's everything on Transformables!
