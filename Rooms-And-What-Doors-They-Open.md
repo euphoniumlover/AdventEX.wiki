@@ -1,4 +1,4 @@
-All Rooms now automatically create doors between their connections. As an author, this is completely backwards-compatible -- you likely won't have to do anything different, other than make `createDoors = nil` for the odd room.
+All Rooms now automatically create doors between their connections. As an author, this is completely backwards-compatible &ndash; you likely won't have to do anything different, other than make `createDoors = nil` for the odd room.
 
 ### Connectors
 Each direction in a room now has a [direction]Connector. So to target the east door, use obj.eastConnector. You can even set eastConnector to something else, and the program will connect it for you. 
