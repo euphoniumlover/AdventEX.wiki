@@ -13,9 +13,8 @@ Making something breakable is as easy as adding it as a mix-in class. Then use m
 This is a very simple example of a Breakable object. It's glass &ndash; so it naturally breaks if you drop it.
 
 ### Descriptions
-Usually, in IF, descriptions aren't changed using setMethod very much because it's a hassle and literal strings offer better workarounds. If, however, you change the description in a Breakable, you might mess things up and end up deleting that description when you fix it because I have to store the old description in the code. So, when changing the description in a Breakable, always use `updateStandardDesc();` to update the stored description.
+Usually, in IF, descriptions aren't changed using setMethod very much because it's a hassle and literal strings offer better workarounds. If, however, you change the description in a Breakable, you might mess things up and end up deleting that description when you fix it because I have to store the old description in the code. So, when changing the description in a Breakable, always use `updateStored('desc');` to update the stored description. Likewise `updateStored('name')` updates the name. Only use this when it actually changes, as updating a name when you haven't changed it might mess lead to it not working correctly.
 
-As for changing names... I'm working on that. :sheep: 
 
 ### replaceName & replaceDesc
 Sometimes you don't want to display the name or description of something if it's heavily broken. Using `replaceName` makes it so the 'broken' prefix is no longer a prefix but a replacement, and using `replaceDesc` replaces the description instead of appending it. Don't worry, it will still store the old responses when you fix it.
