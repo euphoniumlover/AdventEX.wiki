@@ -17,9 +17,9 @@ myBox : GeneralBox 'basic box' 'My Box'
    allowOn(obj) { return true; }
 ;
 ```
-And as simple as that, it allows anything on the object. But what if you wanted the box to only accept _specific_ things on it? The `obj` parameter in allowOn(obj) is the obj that is trying to be put on the GeneralBox. So, for instance, you only want coat hangers to be put on the box, and nothing else, you can write
+And as simple as that, it allows anything on the object. But what if you wanted the box to only accept _specific_ things on it? The `obj` parameter in allowOn(obj) is the obj that is trying to be put on the GeneralBox. So, for instance, you only want coats to be put on the box (it's a coat hanger), and nothing else, you can write
 ```
-myBox : GeneralBox 'basic box' 'My Box'
+coatHanger : GeneralBox 'coat hanger' 'coat hanger'
    "It's very square."
    allowOn(obj) { return obj.ofKind(Coat); }
 ;
