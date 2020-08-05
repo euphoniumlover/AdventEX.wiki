@@ -17,7 +17,7 @@ Usually, in IF, descriptions aren't changed using setMethod very much because it
 
 
 ### replaceName & replaceDesc
-Sometimes you don't want to display the name or description of something if it's heavily broken. Using `replaceName` makes it so the 'broken' prefix is no longer a prefix but a replacement, and using `replaceDesc` replaces the description instead of appending it. Don't worry, it will still store the old responses when you fix it.
+Sometimes you don't want to display the name or description of something if it's heavily broken. Using `replaceName` makes it so the 'broken' prefix is no longer a prefix but a replacement, and using `replaceDesc` replaces the description instead of appending it. Don't worry, it will still store the old responses when you fix it. This is usually used when [creating your own Breakable](#creating-your-own-breakable).
 
 ---
 By default, any action that involves a broken object as an indirect object won't work, but you can override `iobjFor(All)`'s `verify()` to `inherited()` if you don't want that functionality. You can also use `broken` to add your own clauses.
