@@ -29,7 +29,7 @@ forEachInstance(Thing, {obj: obj.self_.setMethod(&desc, {: "Harry."})});
 This would work for Transformables as well. 
 
 ## Doubling Transformables
-You can use two Transformables that point to each other to make an object that can switch back and forth. For example, what if we made our sphere a Transformable as well?
+You can use two Transformables that point to each other to make an object that can switch back and forth. For example, what if we made our sphere a Transformable as well? (You'd have to make your own Use verb if you're copying from here.)
 
 ```
 cube : Transformable, Thing 'cube' 'cube'
