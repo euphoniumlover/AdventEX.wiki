@@ -42,8 +42,8 @@ sphere : Transformable, Thing 'sphere' 'sphere'
     referenceObj = cube
 ;
 
-wand : Thing 'magic oak wood wand/staff' 'magic wand'
-    "Very woodsy. Perhaps by telling it to transform, it could relay it to others?"
+changer : Thing 'changer' 'changer'
+    "Perhaps by telling it to transform, it could relay it to others?"
     dobjFor(Use) {
         verify() { }
         action() { cube.self_.transform(); }
